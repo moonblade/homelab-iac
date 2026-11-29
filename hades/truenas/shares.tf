@@ -64,11 +64,13 @@ resource "truenas_sharing_nfs" "downloads" {
 }
 
 resource "truenas_sharing_nfs" "config" {
-  path         = "/mnt/primary/root/config"
-  enabled      = true
-  ro           = false
-  mapall_user  = "root"
-  mapall_group = "root"
+  path          = "/mnt/primary/root/config"
+  enabled       = true
+  ro            = false
+  mapall_user   = ""
+  mapall_group  = ""
+  maproot_user  = "root"
+  maproot_group = "root"
 }
 
 # basic-memory NFS share: mapall to moonblade so all machines can read/write without root
@@ -83,81 +85,97 @@ resource "truenas_sharing_nfs" "basic_memory" {
 }
 
 resource "truenas_sharing_nfs" "videos" {
-  path         = "/mnt/primary/root/videos"
-  enabled      = true
-  ro           = false
-  mapall_user  = "root"
-  mapall_group = "root"
+  path          = "/mnt/primary/root/videos"
+  enabled       = true
+  ro            = false
+  mapall_user   = ""
+  mapall_group  = ""
+  maproot_user  = "root"
+  maproot_group = "root"
 
   depends_on = [truenas_pool_dataset.primary_root_videos]
 }
 
 resource "truenas_sharing_nfs" "config_home_assistant" {
-  path         = "/mnt/primary/root/config/home-assistant"
-  enabled      = true
-  ro           = false
-  mapall_user  = "root"
-  mapall_group = "root"
+  path          = "/mnt/primary/root/config/home-assistant"
+  enabled       = true
+  ro            = false
+  mapall_user   = ""
+  mapall_group  = ""
+  maproot_user  = "root"
+  maproot_group = "root"
 
   depends_on = [truenas_pool_dataset.primary_root_config_home_assistant]
 }
 
 resource "truenas_sharing_nfs" "storage" {
-  path         = "/mnt/primary/root/storage"
-  enabled      = true
-  ro           = false
-  mapall_user  = "root"
-  mapall_group = "root"
+  path          = "/mnt/primary/root/storage"
+  enabled       = true
+  ro            = false
+  mapall_user   = ""
+  mapall_group  = ""
+  maproot_user  = "root"
+  maproot_group = "root"
 
   depends_on = [truenas_pool_dataset.primary_root_storage]
 }
 
 resource "truenas_sharing_nfs" "storage_kestra" {
-  path         = "/mnt/primary/root/storage/kestra"
-  enabled      = true
-  ro           = false
-  mapall_user  = "root"
-  mapall_group = "root"
+  path          = "/mnt/primary/root/storage/kestra"
+  enabled       = true
+  ro            = false
+  mapall_user   = ""
+  mapall_group  = ""
+  maproot_user  = "root"
+  maproot_group = "root"
 
   depends_on = [truenas_pool_dataset.primary_root_storage_kestra]
 }
 
 resource "truenas_sharing_nfs" "storage_authentik" {
-  path         = "/mnt/primary/root/storage/authentik"
-  enabled      = true
-  ro           = false
-  mapall_user  = "root"
-  mapall_group = "root"
+  path          = "/mnt/primary/root/storage/authentik"
+  enabled       = true
+  ro            = false
+  mapall_user   = ""
+  mapall_group  = ""
+  maproot_user  = "root"
+  maproot_group = "root"
 
   depends_on = [truenas_pool_dataset.primary_root_storage_authentik]
 }
 
 resource "truenas_sharing_nfs" "storage_ollama" {
-  path         = "/mnt/primary/root/storage/ollama"
-  enabled      = true
-  ro           = false
-  mapall_user  = "root"
-  mapall_group = "root"
+  path          = "/mnt/primary/root/storage/ollama"
+  enabled       = true
+  ro            = false
+  mapall_user   = ""
+  mapall_group  = ""
+  maproot_user  = "root"
+  maproot_group = "root"
 
   depends_on = [truenas_pool_dataset.primary_root_storage_ollama]
 }
 
 resource "truenas_sharing_nfs" "storage_seafile" {
-  path         = "/mnt/primary/root/storage/seafile"
-  enabled      = true
-  ro           = false
-  mapall_user  = "root"
-  mapall_group = "root"
+  path          = "/mnt/primary/root/storage/seafile"
+  enabled       = true
+  ro            = false
+  mapall_user   = ""
+  mapall_group  = ""
+  maproot_user  = "root"
+  maproot_group = "root"
 
   depends_on = [truenas_pool_dataset.primary_root_storage_seafile]
 }
 
 resource "truenas_sharing_nfs" "storage_immich" {
-  path         = "/mnt/primary/root/storage/immich"
-  enabled      = true
-  ro           = false
-  mapall_user  = "root"
-  mapall_group = "root"
+  path          = "/mnt/primary/root/storage/immich"
+  enabled       = true
+  ro            = false
+  mapall_user   = ""
+  mapall_group  = ""
+  maproot_user  = "root"
+  maproot_group = "root"
 
   depends_on = [truenas_pool_dataset.primary_root_storage_immich]
 }
@@ -178,11 +196,13 @@ resource "truenas_sharing_nfs" "storage_games" {
 }
 
 resource "truenas_sharing_nfs" "storage_firefly" {
-  path         = "/mnt/primary/root/storage/firefly"
-  enabled      = true
-  ro           = false
-  mapall_user  = "root"
-  mapall_group = "root"
+  path          = "/mnt/primary/root/storage/firefly"
+  enabled       = true
+  ro            = false
+  mapall_user   = ""
+  mapall_group  = ""
+  maproot_user  = "root"
+  maproot_group = "root"
 
   depends_on = [truenas_pool_dataset.primary_root_storage_firefly]
 }
@@ -192,22 +212,26 @@ resource "truenas_sharing_nfs" "storage_firefly" {
 
 # Calibre Web Automated config (NFS for k8s pod)
 resource "truenas_sharing_nfs" "config_calibre_web_automated" {
-  path         = "/mnt/primary/root/config/calibre-web-automated"
-  enabled      = true
-  ro           = false
-  mapall_user  = "root"
-  mapall_group = "root"
+  path          = "/mnt/primary/root/config/calibre-web-automated"
+  enabled       = true
+  ro            = false
+  mapall_user   = ""
+  mapall_group  = ""
+  maproot_user  = "root"
+  maproot_group = "root"
 
   depends_on = [truenas_pool_dataset.primary_root_config_calibre_web_automated]
 }
 
 # Books library NFS share (Calibre library)
 resource "truenas_sharing_nfs" "books" {
-  path         = "/mnt/primary/root/books"
-  enabled      = true
-  ro           = false
-  mapall_user  = "root"
-  mapall_group = "root"
+  path          = "/mnt/primary/root/books"
+  enabled       = true
+  ro            = false
+  mapall_user   = ""
+  mapall_group  = ""
+  maproot_user  = "root"
+  maproot_group = "root"
 
   depends_on = [truenas_pool_dataset.primary_root_books]
 }
