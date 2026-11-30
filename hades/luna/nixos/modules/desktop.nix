@@ -147,6 +147,13 @@
   # Enable dbus for desktop applications
   services.dbus.enable = true;
 
+  # Gnome Keyring — Secret Service backend for python-keyring / secret-tool
+  # Stores credentials (Gmail app password, Kindle email, etc.) in encrypted user wallet
+  services.gnome.gnome-keyring.enable = true;
+  # Disable GCR SSH agent (conflicts with programs.ssh.startAgent in configuration.nix)
+  services.gnome.gcr-ssh-agent.enable = false;
+  security.pam.services.lightdm.enableGnomeKeyring = true;  # auto-unlock on LightDM login
+
   # Power management
   services.upower.enable = true;
 
