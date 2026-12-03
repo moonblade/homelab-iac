@@ -102,7 +102,7 @@ in
     # Build tools
     gnumake           # GNU Make
     gh                # GitHub CLI
-    python3           # Python 3 (latest stable)
+    (python3.withPackages (ps: with ps; [ ps.keyring ]))  # Python 3 + keyring (Secret Service backend)
 
     # Kubernetes tools
     kubectl           # Kubernetes CLI
@@ -112,6 +112,7 @@ in
     # Secrets & crypto
     gnupg             # GPG for git-crypt and secret management
     git-crypt         # Transparent git encryption
+    libsecret         # CLI tool (secret-tool) + library for Secret Service
     
     # Media control
     playerctl         # MPRIS media player controller (controls Chrome, Firefox, etc.)
