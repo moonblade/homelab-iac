@@ -17,11 +17,13 @@
   services.tailscale = {
     enable = true;
     # Don't use Tailscale DNS (use local DNS instead)
+    # Advertise Luna as a Tailscale exit node
     extraSetFlags = [
       "--accept-dns=false"
     ];
     extraUpFlags = [
       "--accept-dns=false"
+      "--advertise-exit-node"
     ];
   };
 
