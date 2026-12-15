@@ -20,6 +20,8 @@ let
     audio_sink = sink-sunshine-stereo
     native_pen_touch = disabled
     key_repeat_delay = -1
+    # Advertise as a different host so Moonlight shows it separately from the main instance
+    sunshine_name = Luna Guest
     # Use different ports from main sunshine instance (default is 47989)
     port = 48989
     # Separate state file so credentials don't conflict with main instance
