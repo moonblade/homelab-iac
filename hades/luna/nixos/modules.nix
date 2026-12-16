@@ -12,7 +12,6 @@
     ./modules/i3status-rust.nix # Status bar (native i3bar integration)
     ./modules/xrdp.nix         # Remote desktop access
     ./modules/sunshine.nix     # Game streaming (Moonlight) — moonblade, all apps
-    ./modules/sunshine-guest.nix # Guest Sunshine on port 48989 — Steam Big Picture only
     ./modules/audio.nix        # PulseAudio (required for xrdp audio)
     
     # Networking
