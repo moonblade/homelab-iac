@@ -262,6 +262,40 @@ resource "truenas_pool_dataset" "primary_root_basic_memory" {
   depends_on = [truenas_pool_dataset.primary_root]
 }
 
+# Kopia backup repository — multi-laptop versioned backups
+# Kopia server reads/writes this via SMB; clients connect to Kopia server over HTTPS
+resource "truenas_pool_dataset" "primary_root_backups" {
+  name        = "primary/root/backups"
+  type        = "FILESYSTEM"
+  compression = "LZ4"
+  atime       = "OFF"
+  aclmode     = "PASSTHROUGH"
+  acltype     = "NFSV4"
+
+  lifecycle {
+    prevent_destroy = true
+    ignore_changes  = all
+  }
+
+  depends_on = [truenas_pool_dataset.primary_root]
+}
+
+resource "truenas_pool_dataset" "primary_root_backups_kopia" {
+  name        = "primary/root/backups/kopia"
+  type        = "FILESYSTEM"
+  compression = "LZ4"
+  atime       = "OFF"
+  aclmode     = "PASSTHROUGH"
+  acltype     = "NFSV4"
+
+  lifecycle {
+    prevent_destroy = true
+    ignore_changes  = all
+  }
+
+  depends_on = [truenas_pool_dataset.primary_root_backups]
+}
+
 # Videos/movies library under primary root
 resource "truenas_pool_dataset" "primary_root_videos" {
   name            = "primary/root/videos"
