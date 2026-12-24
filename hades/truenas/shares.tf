@@ -236,6 +236,30 @@ resource "truenas_sharing_nfs" "books" {
   depends_on = [truenas_pool_dataset.primary_root_books]
 }
 
+# Syncthing data NFS share — mounted into syncthing pod as the sync folder root
+resource "truenas_sharing_nfs" "backups_syncthing" {
+  path         = "/mnt/primary/root/backups/syncthing"
+  comment      = "syncthing sync data"
+  enabled      = true
+  ro           = false
+  mapall_user  = "moonblade"
+  mapall_group = "moonblade"
+
+  depends_on = [truenas_pool_dataset.primary_root_backups_syncthing]
+}
+
+# Syncthing config NFS share — stores syncthing config/db
+resource "truenas_sharing_nfs" "config_syncthing" {
+  path         = "/mnt/primary/root/config/syncthing"
+  comment      = "syncthing config"
+  enabled      = true
+  ro           = false
+  mapall_user  = "moonblade"
+  mapall_group = "moonblade"
+
+  depends_on = [truenas_pool_dataset.primary_root_config_syncthing]
+}
+
 # Kopia backup SMB share — for direct Windows/macOS SMB client access if needed
 resource "truenas_sharing_smb" "backups_kopia" {
   name      = "kopia"

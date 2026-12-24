@@ -280,6 +280,38 @@ resource "truenas_pool_dataset" "primary_root_backups" {
   depends_on = [truenas_pool_dataset.primary_root]
 }
 
+resource "truenas_pool_dataset" "primary_root_backups_syncthing" {
+  name        = "primary/root/backups/syncthing"
+  type        = "FILESYSTEM"
+  compression = "LZ4"
+  atime       = "OFF"
+  aclmode     = "PASSTHROUGH"
+  acltype     = "NFSV4"
+
+  lifecycle {
+    prevent_destroy = true
+    ignore_changes  = all
+  }
+
+  depends_on = [truenas_pool_dataset.primary_root_backups]
+}
+
+resource "truenas_pool_dataset" "primary_root_config_syncthing" {
+  name        = "primary/root/config/syncthing"
+  type        = "FILESYSTEM"
+  compression = "LZ4"
+  atime       = "OFF"
+  aclmode     = "PASSTHROUGH"
+  acltype     = "NFSV4"
+
+  lifecycle {
+    prevent_destroy = true
+    ignore_changes  = all
+  }
+
+  depends_on = [truenas_pool_dataset.primary_root_config]
+}
+
 resource "truenas_pool_dataset" "primary_root_backups_kopia" {
   name        = "primary/root/backups/kopia"
   type        = "FILESYSTEM"
