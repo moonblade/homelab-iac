@@ -236,6 +236,30 @@ resource "truenas_sharing_nfs" "books" {
   depends_on = [truenas_pool_dataset.primary_root_books]
 }
 
+# Kopia backup SMB share — for direct Windows/macOS SMB client access if needed
+resource "truenas_sharing_smb" "backups_kopia" {
+  name      = "kopia"
+  path      = "/mnt/primary/root/backups/kopia"
+  enabled   = true
+  readonly  = false
+  browsable = false
+
+  depends_on = [truenas_pool_dataset.primary_root_backups_kopia]
+}
+
+# Kopia backup NFS share — used by kopia server pod on k8s (consistent with other NFS mounts)
+# mapall to moonblade (uid=1000) so kopia server pod (runAsUser=1000) can read/write
+resource "truenas_sharing_nfs" "backups_kopia" {
+  path         = "/mnt/primary/root/backups/kopia"
+  comment      = "kopia backup repository"
+  enabled      = true
+  ro           = false
+  mapall_user  = "moonblade"
+  mapall_group = "moonblade"
+
+  depends_on = [truenas_pool_dataset.primary_root_backups_kopia]
+}
+
 # relay — cross-machine file drop/sync directory (replaced downloads/orion)
 resource "truenas_sharing_nfs" "relay" {
   path         = "/mnt/primary/root/relay"

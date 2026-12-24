@@ -22,8 +22,8 @@
     interfaces.enp6s18 = {
       ipv4.addresses = [
         {
-          address = "192.168.1.199";  # Static IP
-          prefixLength = 24;          # /24 subnet
+          address = "192.168.1.199";  # Static IP (main)
+          prefixLength = 24;
         }
       ];
     };
