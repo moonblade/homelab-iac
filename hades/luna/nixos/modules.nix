@@ -37,6 +37,9 @@
     # System stability
     ./modules/nix-build.nix    # zram swap + nix build RAM limits (prevent OOM during heavy builds)
 
+    # Sync
+    ./modules/syncthing.nix          # Syncthing continuous file sync
+
     # Knowledge sync
     ./modules/basic-memory-sync.nix  # ~/basic-memory ↔ NAS rsync every 5min + qmd reindex
   ];
