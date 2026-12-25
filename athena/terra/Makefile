@@ -24,6 +24,10 @@ copy-secrets:
 	@ssh $(NIXOS_USER)@$(NIXOS_IP) 'mkdir -p /var/lib/beszel-agent'
 	@grep '^BESZEL_KEY=' ../../secrets/beszel.env | sed 's/BESZEL_KEY=/KEY=/' | ssh $(NIXOS_USER)@$(NIXOS_IP) 'cat > /var/lib/beszel-agent/beszel.env'
 	@ssh $(NIXOS_USER)@$(NIXOS_IP) 'chmod 600 /var/lib/beszel-agent/beszel.env'
+	@echo "Copying k3s node token from Sirius..."
+	@ssh $(NIXOS_USER)@$(NIXOS_IP) 'mkdir -p /var/lib/rancher/k3s'
+	@ssh root@192.168.1.150 'cat /var/lib/rancher/k3s/server/node-token' | ssh $(NIXOS_USER)@$(NIXOS_IP) 'cat > /var/lib/rancher/k3s/agent-token'
+	@ssh $(NIXOS_USER)@$(NIXOS_IP) 'chmod 600 /var/lib/rancher/k3s/agent-token'
 
 rebuild:
 	ssh $(NIXOS_USER)@$(NIXOS_IP) 'nixos-rebuild switch --flake /etc/nixos/terra#terra'
