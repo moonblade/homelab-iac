@@ -203,6 +203,29 @@ resource "truenas_pool_dataset" "primary_root_config_home_assistant" {
   depends_on = [truenas_pool_dataset.primary_root_config]
 }
 
+# storage-backed: critical small PVCs that need NFS + secondary replication
+# (like config but for k8s PVC data — think beszel, kopia-config, etc.)
+resource "truenas_pool_dataset" "primary_root_storage_backed" {
+  name        = "primary/root/storage-backed"
+  type        = "FILESYSTEM"
+  compression = "LZ4"
+  atime       = "OFF"
+  aclmode     = "PASSTHROUGH"
+  acltype     = "NFSV4"
+
+  depends_on = [truenas_pool_dataset.primary_root]
+}
+
+# Backup dataset on secondary pool for storage-backed replication
+resource "truenas_pool_dataset" "secondary_storage_backed_backup" {
+  name        = "secondary/storage-backed-backup"
+  type        = "FILESYSTEM"
+  compression = "LZ4"
+  atime       = "OFF"
+  aclmode     = "PASSTHROUGH"
+  acltype     = "NFSV4"
+}
+
 # USB pools (usb-ssd, usb-hdd) are no longer connected — datasets removed from TF.
 # If a USB pool is reconnected, re-add and re-import the datasets.
 
