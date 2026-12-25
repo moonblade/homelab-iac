@@ -30,14 +30,6 @@ resource "truenas_sharing_smb" "config" {
   browsable = true
 }
 
-resource "truenas_sharing_smb" "videos" {
-  name      = "videos"
-  path      = "/mnt/primary/root/videos"
-  enabled   = true
-  readonly  = false
-  browsable = true
-}
-
 resource "truenas_sharing_nfs" "primary_root" {
   path         = "/mnt/primary/root"
   comment      = "primaryroot"
@@ -71,18 +63,6 @@ resource "truenas_sharing_nfs" "config" {
   mapall_group  = ""
   maproot_user  = "root"
   maproot_group = "root"
-}
-
-resource "truenas_sharing_nfs" "videos" {
-  path          = "/mnt/primary/root/videos"
-  enabled       = true
-  ro            = false
-  mapall_user   = ""
-  mapall_group  = ""
-  maproot_user  = "root"
-  maproot_group = "root"
-
-  depends_on = [truenas_pool_dataset.primary_root_videos]
 }
 
 resource "truenas_sharing_nfs" "config_home_assistant" {
@@ -198,32 +178,6 @@ resource "truenas_sharing_nfs" "storage_firefly" {
 
 # USB pool shares (usb-ssd, usb-hdd) removed — pools no longer connected.
 # Reinstate if USB pools are reattached.
-
-# Calibre Web Automated config (NFS for k8s pod)
-resource "truenas_sharing_nfs" "config_calibre_web_automated" {
-  path          = "/mnt/primary/root/config/calibre-web-automated"
-  enabled       = true
-  ro            = false
-  mapall_user   = ""
-  mapall_group  = ""
-  maproot_user  = "root"
-  maproot_group = "root"
-
-  depends_on = [truenas_pool_dataset.primary_root_config_calibre_web_automated]
-}
-
-# Books library NFS share (Calibre library)
-resource "truenas_sharing_nfs" "books" {
-  path          = "/mnt/primary/root/books"
-  enabled       = true
-  ro            = false
-  mapall_user   = ""
-  mapall_group  = ""
-  maproot_user  = "root"
-  maproot_group = "root"
-
-  depends_on = [truenas_pool_dataset.primary_root_books]
-}
 
 # Syncthing data NFS share — mounted into syncthing pod as the sync folder root
 resource "truenas_sharing_nfs" "backups_syncthing" {
