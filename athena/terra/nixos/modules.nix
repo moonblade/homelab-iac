@@ -22,6 +22,9 @@
     ./modules/browsers.nix     # Firefox + Chrome
     ./modules/tools.nix        # Essential desktop tools + OpenCode
 
+    # Kubernetes
+    ./modules/k3s.nix          # k3s worker agent (joins Sirius cluster, tainted tier=low-priority)
+
     # Monitoring
     ./modules/beszel.nix       # Beszel monitoring agent
 
