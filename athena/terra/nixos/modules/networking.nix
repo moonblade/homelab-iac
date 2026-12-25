@@ -16,6 +16,12 @@
     # Disable firewall for homelab (rely on network isolation)
     firewall.enable = false;
 
+    # Local DNS entries — mirrors sirius /etc/hosts for NFS mounts
+    hosts = {
+      "192.168.1.10" = [ "nfs.sirius.local" ];
+      "192.168.1.150" = [ "sirius" "sirius.local" ];
+    };
+
     # Static IP configuration
     # Interface is ens18 - no GPU passthrough on Athena, standard i440fx/Q35 default NIC naming
     interfaces.ens18 = {
