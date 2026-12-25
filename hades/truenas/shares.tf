@@ -203,6 +203,19 @@ resource "truenas_sharing_nfs" "config_syncthing" {
   depends_on = [truenas_pool_dataset.primary_root_config_syncthing]
 }
 
+# storage-backed: critical small k8s PVCs, replicated to secondary like config
+resource "truenas_sharing_nfs" "storage_backed" {
+  path          = "/mnt/primary/root/storage-backed"
+  enabled       = true
+  ro            = false
+  mapall_user   = ""
+  mapall_group  = ""
+  maproot_user  = "root"
+  maproot_group = "root"
+
+  depends_on = [truenas_pool_dataset.primary_root_storage_backed]
+}
+
 # Kopia backup SMB share — for direct Windows/macOS SMB client access if needed
 resource "truenas_sharing_smb" "backups_kopia" {
   name      = "kopia"
