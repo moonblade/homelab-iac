@@ -242,26 +242,6 @@ resource "truenas_pool_dataset" "primary_root_books" {
 # USB pools (usb-ssd, usb-hdd) are no longer connected — datasets removed from TF.
 # If a USB pool is reconnected, re-add and re-import the datasets.
 
-# basic-memory sync hub (shared across home mac, work mac, luna)
-resource "truenas_pool_dataset" "primary_root_basic_memory" {
-  name            = "primary/root/basic-memory"
-  type            = "FILESYSTEM"
-  compression     = "LZ4"
-  atime           = "OFF"
-  aclmode         = "PASSTHROUGH"
-  acltype         = "NFSV4"
-  casesensitivity = "SENSITIVE"
-
-  lifecycle {
-    prevent_destroy = true
-    # The truenas provider treats sparse/volblocksize as ForceNew computed fields.
-    # ignore_changes = all prevents spurious replace plans on pre-existing datasets.
-    ignore_changes = all
-  }
-
-  depends_on = [truenas_pool_dataset.primary_root]
-}
-
 # Kopia backup repository — multi-laptop versioned backups
 # Kopia server reads/writes this via SMB; clients connect to Kopia server over HTTPS
 resource "truenas_pool_dataset" "primary_root_backups" {

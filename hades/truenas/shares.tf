@@ -73,17 +73,6 @@ resource "truenas_sharing_nfs" "config" {
   maproot_group = "root"
 }
 
-# basic-memory NFS share: mapall to moonblade so all machines can read/write without root
-resource "truenas_sharing_nfs" "basic_memory" {
-  path         = "/mnt/primary/root/basic-memory"
-  enabled      = true
-  ro           = false
-  mapall_user  = "moonblade"
-  mapall_group = "moonblade"
-
-  depends_on = [truenas_pool_dataset.primary_root_basic_memory]
-}
-
 resource "truenas_sharing_nfs" "videos" {
   path          = "/mnt/primary/root/videos"
   enabled       = true
@@ -284,12 +273,4 @@ resource "truenas_sharing_nfs" "backups_kopia" {
   depends_on = [truenas_pool_dataset.primary_root_backups_kopia]
 }
 
-# relay — cross-machine file drop/sync directory (replaced downloads/orion)
-resource "truenas_sharing_nfs" "relay" {
-  path         = "/mnt/primary/root/relay"
-  comment      = "relay - cross-machine downloads sync"
-  enabled      = true
-  ro           = false
-  mapall_user  = "moonblade"
-  mapall_group = "moonblade"
-}
+
