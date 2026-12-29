@@ -79,7 +79,7 @@ resource "truenas_user" "moonblade" {
 }
 
 # zubin user — SMB-only account for Windows access to the zubin share
-# uid=3002, smb=true, password=zubin (set via midclt, not manageable via TF provider)
+# uid=3002, smb=true, password set manually via TrueNAS UI or midclt (not manageable via TF provider)
 # Created manually: midclt call user.create '{"username":"zubin",...}'
 resource "truenas_user" "zubin" {
   username  = "zubin"

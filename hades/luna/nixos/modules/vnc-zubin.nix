@@ -5,7 +5,7 @@
 #   - Full cinnamon-session-cinnamon starts with correct XDG_DATA_DIRS
 #   - Starts at boot — no user login needed
 #
-# Connect: any VNC client → 192.168.1.199:5902, password: zubin
+# Connect: any VNC client → 192.168.1.199:5902
 #
 # NFS storage note: TrueNAS export must use mapall User=zubin (uid=1001)
 # for /home/zubin/storage to be writable.
@@ -69,11 +69,11 @@ in
   networking.firewall.allowedTCPPorts = [ 5902 ];
 
   system.activationScripts.zubinVncSetup = lib.mkAfter ''
-    # VNC password (default: zubin)
+    # VNC password — set manually once: sudo -u zubin vncpasswd /home/zubin/.vnc/passwd
     mkdir -p /home/zubin/.vnc
     if [ ! -f /home/zubin/.vnc/passwd ]; then
-      echo "zubin" | ${pkgs.tigervnc}/bin/vncpasswd -f > /home/zubin/.vnc/passwd
-      chmod 600 /home/zubin/.vnc/passwd
+      # No default password seeded — run: sudo -u zubin vncpasswd /home/zubin/.vnc/passwd
+      chmod 700 /home/zubin/.vnc
     fi
     chown -R zubin:users /home/zubin/.vnc
   '';
