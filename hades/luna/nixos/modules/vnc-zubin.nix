@@ -39,6 +39,7 @@ let
     export CLUTTER_VBLANK=none
     export XDG_DATA_DIRS="${cinnamonDataDirs}"
     export XDG_CONFIG_DIRS="/run/current-system/sw/etc/xdg:/etc/xdg"
+    export PATH="/run/current-system/sw/bin:/run/current-system/sw/sbin:/usr/bin:/bin"
 
     # Start dbus session
     eval $(${pkgs.dbus}/bin/dbus-launch --sh-syntax)
