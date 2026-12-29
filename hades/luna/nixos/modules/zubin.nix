@@ -73,6 +73,6 @@ EOFALACRITTY
     chown zubin:users /home/zubin/.config
     # Mount point for NFS storage (192.168.1.10:/mnt/primary/root/storage/zubin)
     mkdir -p /home/zubin/storage
-    chown zubin:users /home/zubin/storage
+    mountpoint -q /home/zubin/storage || chown zubin:users /home/zubin/storage
   '';
 }
