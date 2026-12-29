@@ -125,6 +125,32 @@ resource "truenas_sharing_nfs" "storage_ollama" {
   depends_on = [truenas_pool_dataset.primary_root_storage_ollama]
 }
 
+# Zubin personal storage SMB share — for Windows file copy
+resource "truenas_sharing_smb" "storage_zubin" {
+  name      = "zubin"
+  path      = "/mnt/primary/root/storage/zubin"
+  enabled   = true
+  readonly  = false
+  browsable = true
+
+  depends_on = [truenas_pool_dataset.primary_root_storage_zubin]
+}
+
+# Zubin personal storage NFS share.
+# mapall to moonblade (uid=1000) so Luna writes land as moonblade.
+# Windows NFS clients (Services for NFS) can mount via: \\192.168.1.10\mnt\primary\root\storage\zubin
+# or using the NFS path: 192.168.1.10:/mnt/primary/root/storage/zubin
+resource "truenas_sharing_nfs" "storage_zubin" {
+  path         = "/mnt/primary/root/storage/zubin"
+  comment      = "Zubin personal storage"
+  enabled      = true
+  ro           = false
+  mapall_user  = "moonblade"
+  mapall_group = "moonblade"
+
+  depends_on = [truenas_pool_dataset.primary_root_storage_zubin]
+}
+
 resource "truenas_sharing_nfs" "storage_seafile" {
   path          = "/mnt/primary/root/storage/seafile"
   enabled       = true

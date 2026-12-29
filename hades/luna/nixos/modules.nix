@@ -33,6 +33,9 @@
     # DaVinci Resolve — installed via Flatpak (not Nix — avoids ~2GB Blackmagic installer build)
     # Install once: flatpak install flathub com.blackmagicdesign.resolve
 
+    # Creative tools
+    ./modules/affinity.nix     # Affinity Photo/Designer/Publisher — Wine deps + installer support
+
     # Gaming
     ./modules/steam.nix        # Steam + Proton + NAS game library (/mnt/nas/storage/games)
 

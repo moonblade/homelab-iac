@@ -100,6 +100,18 @@ resource "truenas_pool_dataset" "primary_root_storage_firefly" {
   depends_on = [truenas_pool_dataset.primary_root_storage]
 }
 
+# Zubin personal storage — NFS-mounted on Luna at /mnt/nas-zubin; accessible from Windows via NFS client
+resource "truenas_pool_dataset" "primary_root_storage_zubin" {
+  name        = "primary/root/storage/zubin"
+  type        = "FILESYSTEM"
+  compression = "LZ4"
+  atime       = "OFF"
+  aclmode     = "PASSTHROUGH"
+  acltype     = "NFSV4"
+
+  depends_on = [truenas_pool_dataset.primary_root_storage]
+}
+
 # Seafile data (MariaDB + app data)
 resource "truenas_pool_dataset" "primary_root_storage_seafile" {
   name        = "primary/root/storage/seafile"
@@ -213,6 +225,11 @@ resource "truenas_pool_dataset" "primary_root_storage_backed" {
   aclmode     = "PASSTHROUGH"
   acltype     = "NFSV4"
 
+  lifecycle {
+    prevent_destroy = true
+    ignore_changes  = all
+  }
+
   depends_on = [truenas_pool_dataset.primary_root]
 }
 
@@ -224,6 +241,11 @@ resource "truenas_pool_dataset" "secondary_storage_backed_backup" {
   atime       = "OFF"
   aclmode     = "PASSTHROUGH"
   acltype     = "NFSV4"
+
+  lifecycle {
+    prevent_destroy = true
+    ignore_changes  = all
+  }
 }
 
 # USB pools (usb-ssd, usb-hdd) are no longer connected — datasets removed from TF.

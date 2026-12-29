@@ -78,6 +78,34 @@ resource "truenas_user" "moonblade" {
   uid       = 1000
 }
 
+# zubin user — SMB-only account for Windows access to the zubin share
+# uid=3002, smb=true, password=zubin (set via midclt, not manageable via TF provider)
+# Created manually: midclt call user.create '{"username":"zubin",...}'
+resource "truenas_user" "zubin" {
+  username  = "zubin"
+  full_name = "Zubin"
+  uid       = 3002
+
+  lifecycle {
+    # Password and smb flag cannot be set via the TF provider — manage via TrueNAS UI
+    ignore_changes = all
+  }
+}
+
+# zubin dataset permissions: owned by zubin:zubin (uid=3002, gid=3003), mode 0775
+resource "truenas_filesystem_setperm" "zubin_perms" {
+  path             = "/mnt/primary/root/storage/zubin"
+  mode             = "775"
+  user             = "zubin"
+  group            = "zubin"
+  options_stripacl = true
+
+  depends_on = [
+    truenas_pool_dataset.primary_root_storage_zubin,
+    truenas_user.zubin,
+  ]
+}
+
 # Fix root folder permissions for NFS and rsync access
 resource "truenas_filesystem_setperm" "root_perms" {
   path             = "/mnt/primary/root"
