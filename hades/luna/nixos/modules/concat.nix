@@ -1,0 +1,34 @@
+# Concat video editor — free open-source editor (AppImage)
+# Source: https://github.com/jub0t/concat
+# Version: 0.2.15
+# Installed via appimageTools since Concat is not in nixpkgs.
+{ config, lib, pkgs, ... }:
+
+let
+  concat = pkgs.appimageTools.wrapType2 {
+    name = "concat";
+    version = "0.2.15";
+    src = pkgs.fetchurl {
+      url = "https://github.com/jub0t/Concat/releases/download/v0.2.15/Concat-0.2.15-x86_64.AppImage";
+      sha256 = "sha256-gle8eZGS6DDOoO6wNke1ZqHyyzCvi1ER/fLokY5CcLo=";
+    };
+    extraInstallCommands = ''
+      # Install desktop entry
+      install -Dm644 $out/share/applications/concat.desktop $out/share/applications/concat.desktop || true
+      # Fix Exec path in desktop entry if present
+      if [ -f $out/share/applications/concat.desktop ]; then
+        sed -i "s|Exec=.*|Exec=$out/bin/concat|" $out/share/applications/concat.desktop
+      fi
+    '';
+    meta = with lib; {
+      description = "Free and open-source video editor for Windows, Mac, Linux and Android";
+      homepage = "https://github.com/jub0t/concat";
+      license = licenses.agpl3Plus;
+      platforms = [ "x86_64-linux" ];
+      mainProgram = "concat";
+    };
+  };
+in
+{
+  environment.systemPackages = [ concat ];
+}

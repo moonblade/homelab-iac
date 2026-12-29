@@ -72,10 +72,7 @@ in
     description = "Sync basic-memory to NAS";
     after = [ "network-online.target" ];
     wants = [ "network-online.target" ];
-    path = [ pkgs.rsync "/home/moonblade/.local" ];
-    environment = {
-      PATH = "/home/moonblade/.local/bin:${pkgs.rsync}/bin:${pkgs.bash}/bin:/run/current-system/sw/bin:/usr/bin:/bin";
-    };
+    path = [ pkgs.rsync pkgs.bash "/home/moonblade/.local" ];
     serviceConfig = {
       Type = "oneshot";
       ExecStart = "/home/moonblade/.local/bin/sync-basic-memory.sh";

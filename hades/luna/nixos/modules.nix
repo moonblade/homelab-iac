@@ -28,6 +28,11 @@
     ./modules/hermes.nix       # Hermes Agent (NousResearch) using Ollama models
     ./modules/npm.nix          # Nginx Proxy Manager (Docker) — ollama.moonblade.work → :11434
 
+    # Video editing
+    ./modules/concat.nix           # Concat — free open-source video editor (AppImage, v0.2.15)
+    # DaVinci Resolve — installed via Flatpak (not Nix — avoids ~2GB Blackmagic installer build)
+    # Install once: flatpak install flathub com.blackmagicdesign.resolve
+
     # Gaming
     ./modules/steam.nix        # Steam + Proton + NAS game library (/mnt/nas/storage/games)
 
