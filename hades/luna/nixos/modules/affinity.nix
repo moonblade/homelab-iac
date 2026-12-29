@@ -37,8 +37,8 @@
     dotnet-sdk     # 8.0 (default)
     dotnet-sdk_10  # 10.0 (installer requests both 8.x and 10.x)
 
-    # PyQt6: required for the GUI installer window
-    python3Packages.pyqt6
+    # PyQt6: added to python3.withPackages in tools.nix (Python env isolation requires
+    # it to be in the same withPackages call as other python packages like keyring).
 
     # Dependencies listed in the Arch guide (most already in tools.nix or steam.nix)
     wget
