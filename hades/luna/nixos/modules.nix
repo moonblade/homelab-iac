@@ -12,7 +12,8 @@
     ./modules/i3status-rust.nix # Status bar (native i3bar integration)
     ./modules/xrdp.nix         # Remote desktop access
     ./modules/sunshine.nix     # Game streaming (Moonlight) — moonblade, all apps
-    ./modules/sunshine-zubin.nix # Game streaming (Moonlight) — zubin user, ports +1000
+    # ./modules/sunshine-zubin.nix # Game streaming (Moonlight) — zubin user, ports +1000 (replaced by VNC)
+    ./modules/vnc-zubin.nix      # VNC remote desktop for zubin (TigerVNC, port 5902)
     ./modules/audio.nix        # PulseAudio (required for xrdp audio)
     
     # Networking
