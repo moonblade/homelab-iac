@@ -1,5 +1,5 @@
 # Zubin user module: second user on luna with Cinnamon desktop
-# Password: zubin  (initialPassword — change with `passwd zubin` after first login)
+# Password: set manually with `sudo passwd zubin`
 # Session: Cinnamon (declared in desktop.nix via services.xserver.desktopManager.cinnamon)
 # Apps: shared globally (browsers, tools, steam, etc. are system-level packages)
 { config, lib, pkgs, ... }:
@@ -9,7 +9,7 @@
     isNormalUser = true;
     home = "/home/zubin";
     description = "Zubin";
-    initialPassword = "zubin";
+    initialPassword = "changeme"; # change after first login: sudo passwd zubin
 
     # Same groups as moonblade except wheel (no sudo)
     extraGroups = [
