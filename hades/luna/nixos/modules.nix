@@ -12,6 +12,7 @@
     ./modules/i3status-rust.nix # Status bar (native i3bar integration)
     ./modules/xrdp.nix         # Remote desktop access
     ./modules/sunshine.nix     # Game streaming (Moonlight) — moonblade, all apps
+    ./modules/sunshine-zubin.nix # Game streaming (Moonlight) — zubin user, ports +1000
     ./modules/audio.nix        # PulseAudio (required for xrdp audio)
     
     # Networking
@@ -20,6 +21,7 @@
     
     # User & Tools
     ./modules/user.nix         # moonblade user configuration
+    ./modules/zubin.nix        # zubin user + Cinnamon desktop session
     ./modules/browsers.nix     # Firefox + Chrome
     ./modules/tools.nix        # Essential desktop tools
 

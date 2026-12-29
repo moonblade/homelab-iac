@@ -32,6 +32,9 @@
       };
     };
     
+    # Cinnamon desktop environment (for zubin user)
+    desktopManager.cinnamon.enable = true;
+
     # i3 window manager
     # Note: i3-gaps was merged into i3 upstream
     windowManager.i3 = {
@@ -53,6 +56,7 @@
 
   # Display manager settings (top-level in newer NixOS)
   services.displayManager = {
+    # moonblade uses i3; zubin uses cinnamon. LightDM lets each user choose.
     defaultSession = "none+i3";
     
     # Auto-login for Sunshine streaming (no login screen)
