@@ -137,16 +137,14 @@ resource "truenas_sharing_smb" "storage_zubin" {
 }
 
 # Zubin personal storage NFS share.
-# mapall to moonblade (uid=1000) so Luna writes land as moonblade.
-# Windows NFS clients (Services for NFS) can mount via: \\192.168.1.10\mnt\primary\root\storage\zubin
-# or using the NFS path: 192.168.1.10:/mnt/primary/root/storage/zubin
+# mapall to zubin (uid=3002 on TrueNAS, uid=1001 on Luna) so Luna writes land as zubin.
 resource "truenas_sharing_nfs" "storage_zubin" {
   path         = "/mnt/primary/root/storage/zubin"
   comment      = "Zubin personal storage"
   enabled      = true
   ro           = false
-  mapall_user  = "moonblade"
-  mapall_group = "moonblade"
+  mapall_user  = "zubin"
+  mapall_group = "zubin"
 
   depends_on = [truenas_pool_dataset.primary_root_storage_zubin]
 }

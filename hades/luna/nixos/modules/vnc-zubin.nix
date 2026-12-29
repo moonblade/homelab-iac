@@ -96,6 +96,7 @@ in
         "-desktop zubin@luna " +
         "-geometry 1920x1080 " +
         "-depth 24 " +
+        "-dpi 96 " +
         "-SecurityTypes VncAuth " +
         "-localhost no";
       ExecStartPost = "${pkgs.bash}/bin/bash -c 'sleep 2 && ${startScript} &'";

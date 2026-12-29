@@ -33,15 +33,16 @@ opacity = 0.95
 padding = { x = 5, y = 5 }
 
 [font]
-size = 11.0
+size = 12.0
 
 [font.normal]
-family = "JetBrains Mono"
+family = "Ubuntu Mono"
 style = "Regular"
 
 [font.bold]
-family = "JetBrains Mono"
+family = "Ubuntu Mono"
 style = "Bold"
+
 
 [colors.primary]
 background = "#1e1e2e"
