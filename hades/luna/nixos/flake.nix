@@ -7,6 +7,8 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # affinity-nix uses nixpkgs-unstable internally — don't override its nixpkgs
+    # so its store hashes match the binary cache at cache.forall.systems
     affinity-nix.url = "github:mrshmllow/affinity-nix";
   };
   outputs = { nixpkgs, nixpkgs-unstable, hermes-agent, home-manager, affinity-nix, ... }@inputs:
@@ -30,10 +32,13 @@
           home-manager.nixosModules.home-manager
           {
             nixpkgs.config.allowUnfree = true;
-            nixpkgs.overlays = [ affinity-nix.overlays.default ];
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
           }
+          # Inject affinity packages from affinity-nix's own package outputs
+          # (built against its own nixpkgs-unstable, not our nixos-26.05)
+          # This ensures store hashes match the binary cache at cache.forall.systems
+          { environment.systemPackages = [ affinity-nix.packages.x86_64-linux.affinity-v3 ]; }
           ./configuration.nix
           ./modules.nix
         ];
