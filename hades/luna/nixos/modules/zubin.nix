@@ -71,5 +71,8 @@ EOFALACRITTY
     fi
     # Ensure entire .config is zubin-owned so home-manager can write subdirs
     chown zubin:users /home/zubin/.config
+    # Mount point for NFS storage (192.168.1.10:/mnt/primary/root/storage/zubin)
+    mkdir -p /home/zubin/storage
+    chown zubin:users /home/zubin/storage
   '';
 }

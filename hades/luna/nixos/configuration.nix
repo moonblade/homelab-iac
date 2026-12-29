@@ -89,10 +89,10 @@ in
     };
 
     # NFS mount for Zubin personal storage.
-    # Mounted at /home/moonblade/zubin so it appears in the user home directory.
+    # Mounted at /home/zubin/storage — appears in zubin's home directory.
     # NFS share uses mapall_user=moonblade so all reads/writes land as uid=1000.
     # Windows NFS access: mount 192.168.1.10:/mnt/primary/root/storage/zubin
-    fileSystems."/home/moonblade/zubin" = {
+    fileSystems."/home/zubin/storage" = {
       device = "192.168.1.10:/mnt/primary/root/storage/zubin";
       fsType = "nfs";
       options = [
