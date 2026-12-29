@@ -102,10 +102,7 @@ in
     # Build tools
     gnumake           # GNU Make
     gh                # GitHub CLI
-    (python3.withPackages (ps: with ps; [
-      ps.keyring  # Secret Service backend (gnome-keyring)
-      ps.pyqt6    # PyQt6 GUI — required by AffinityOnLinux installer
-    ]))
+    (python3.withPackages (ps: with ps; [ ps.keyring ]))  # Python 3 + keyring (Secret Service backend)
 
     # Kubernetes tools
     kubectl           # Kubernetes CLI
