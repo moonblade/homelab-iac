@@ -38,7 +38,17 @@
           # Inject affinity packages from affinity-nix's own package outputs
           # (built against its own nixpkgs-unstable, not our nixos-26.05)
           # This ensures store hashes match the binary cache at cache.forall.systems
-          { environment.systemPackages = [ affinity-nix.packages.x86_64-linux.affinity-v3 ]; }
+          { environment.systemPackages =
+              let
+                affPkgs = import affinity-nix.inputs.nixpkgs {
+                  system = "x86_64-linux";
+                  config.allowUnfree = true;
+                };
+                affinity-v3 = affPkgs.callPackage (affinity-nix + "/packages/affinity-v3/package.nix") {
+                  inputs = affinity-nix.inputs;
+                };
+              in [ affinity-v3 ];
+          }
           ./configuration.nix
           ./modules.nix
         ];
