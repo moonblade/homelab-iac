@@ -26,6 +26,11 @@
     # Cores per build job. With 6 vCPUs total, give builds 3 cores each.
     # Leaves 3 cores for the desktop/Steam/browser during builds.
     cores = 3;
+
+    # Binary cache for affinity-nix (mrshmllow/affinity-nix)
+    # Provides pre-built Wine + Affinity prefix — avoids building msitools/Wine locally.
+    extra-substituters = [ "https://cache.forall.systems" ];
+    extra-trusted-public-keys = [ "cache.forall.systems:5PmD7QO4MSF8YgyRZtkSGXRDo96H3bybIf2SsQh8ScI=" ];
   };
 
   # --- nix build RAM limit via systemd cgroup ---
