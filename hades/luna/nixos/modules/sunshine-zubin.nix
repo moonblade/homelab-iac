@@ -17,6 +17,7 @@ let
 
   # Generate the config file as a nix store path so it's immutable and clean
   sunshineConf = pkgs.writeText "sunshine-zubin.conf" ''
+    sunshine_name = luna-zubin
     min_bitrate = 20000
     fps = 60
     qp = 20
@@ -41,11 +42,9 @@ in
   # Seed config dir on first activation
   system.activationScripts.sunshineZubinConfig = ''
     mkdir -p /home/zubin/.config/sunshine
-    # Only copy if no conf exists yet (preserve any user edits)
-    if [ ! -f /home/zubin/.config/sunshine/sunshine.conf ]; then
-      cp ${sunshineConf} /home/zubin/.config/sunshine/sunshine.conf
-      chown zubin:users /home/zubin/.config/sunshine/sunshine.conf
-    fi
+    # Always overwrite — config is managed in nix (sunshine-zubin.nix)
+    cp ${sunshineConf} /home/zubin/.config/sunshine/sunshine.conf
+    chown zubin:users /home/zubin/.config/sunshine/sunshine.conf
     chown zubin:users /home/zubin/.config/sunshine 2>/dev/null || true
   '';
 
