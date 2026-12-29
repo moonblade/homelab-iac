@@ -69,5 +69,7 @@ white   = "#a6adc8"
 EOFALACRITTY
       chown -R zubin:users /home/zubin/.config/alacritty
     fi
+    # Ensure entire .config is zubin-owned so home-manager can write subdirs
+    chown zubin:users /home/zubin/.config
   '';
 }
