@@ -108,6 +108,7 @@ resource "truenas_pool_dataset" "primary_root_storage_zubin" {
   atime       = "OFF"
   aclmode     = "PASSTHROUGH"
   acltype     = "NFSV4"
+  quota = 1099511627776 # 1 TiB
 
   depends_on = [truenas_pool_dataset.primary_root_storage]
 }
