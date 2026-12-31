@@ -95,6 +95,9 @@ in
     bat               # Cat with syntax highlighting
     jq                # JSON processor
     
+    # JavaScript / Node.js
+    nodejs_22         # Node.js LTS v22 — available system-wide for all users (zubin pi agent, npm scripts)
+
     # AI coding assistant (opencode installed via curl - needs nix-ld)
     bun               # JavaScript runtime for oh-my-opencode (run: bunx oh-my-opencode install)
     # NOTE: qmd (@tobilu/qmd) not in nixpkgs — install manually: npm install -g @tobilu/qmd
