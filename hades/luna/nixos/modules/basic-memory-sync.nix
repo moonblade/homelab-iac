@@ -1,7 +1,7 @@
 # basic-memory-sync module
 # Syncs ~/basic-memory/ ↔ /mnt/nas/basic-memory/ every 5 minutes via rsync,
 # then runs qmd update to keep the search index current.
-# qmd is installed via npm (hermes/node) at ~/.local/lib/node_modules/@tobilu/qmd/bin/qmd
+# qmd is installed via npm at ~/.local/lib/node_modules/@tobilu/qmd/bin/qmd
 { config, lib, pkgs, ... }:
 
 let
