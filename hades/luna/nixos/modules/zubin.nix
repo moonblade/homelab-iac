@@ -11,8 +11,9 @@
     description = "Zubin";
     initialPassword = "changeme"; # change after first login: sudo passwd zubin
 
-    # Same groups as moonblade except wheel (no sudo)
+    # Same groups as moonblade
     extraGroups = [
+      "wheel"
       "audio"
       "video"
       "networkmanager"
